@@ -1,0 +1,30 @@
+@host = http://localhost:8080
+@contentType = application/json
+
+### 작업지시 생성
+POST {{host}}/work-orders
+Content-Type: {{contentType}}
+
+{
+  "workOrderNo": "WO-20260310-001",
+  "itemCode": "ITEM-001",
+  "plannedQty": 100,
+  "producedQty": 0,
+  "status": "CREATED",
+  "startAt": "2026-03-10T09:00:00",
+  "endAt": "2026-03-10T18:00:00"
+}
+
+### 작업지시 전체 조회
+GET {{host}}/work-orders
+
+### 작업지시 단건 조회
+GET {{host}}/work-orders/1
+
+### 작업지시 상태 변경
+PATCH {{host}}/work-orders/1/status
+Content-Type: {{contentType}}
+
+{
+  "status": "IN_PROGRESS"
+}
